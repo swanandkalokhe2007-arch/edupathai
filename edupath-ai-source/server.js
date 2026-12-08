@@ -1,0 +1,2 @@
+import express from 'express';import dotenv from 'dotenv';import {existsSync} from 'fs';import chat from './api/chat.js';
+dotenv.config();const app=express();app.disable('x-powered-by');app.use(express.json({limit:'100kb'}));app.post('/api/chat',chat);if(existsSync('dist')){app.use(express.static('dist'));app.get(/.*/,(_,res)=>res.sendFile('dist/index.html',{root:process.cwd()}));}app.listen(process.env.PORT||3001,'0.0.0.0',()=>console.log('Orbit server ready'));
